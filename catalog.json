@@ -1,0 +1,76 @@
+{
+  "levels": [
+    {
+      "n": 1,
+      "name": "المستوى الأول"
+    },
+    {
+      "n": 2,
+      "name": "المستوى الثاني"
+    },
+    {
+      "n": 3,
+      "name": "المستوى الثالث"
+    },
+    {
+      "n": 4,
+      "name": "المستوى الرابع"
+    },
+    {
+      "n": 5,
+      "name": "المستوى الخامس"
+    }
+  ],
+  "departments": [
+    {
+      "id": "ai",
+      "code": "AI",
+      "name": "هندسة الذكاء الاصطناعي",
+      "en": "Artificial Intelligence",
+      "color": "#22d3ee"
+    },
+    {
+      "id": "mt",
+      "code": "MT",
+      "name": "هندسة الميكاترونكس",
+      "en": "Mechatronics",
+      "color": "#34d399"
+    },
+    {
+      "id": "cb",
+      "code": "CB",
+      "name": "هندسة البناء والتشييد",
+      "en": "Construction & Building",
+      "color": "#fbbf24"
+    },
+    {
+      "id": "tc",
+      "code": "TC",
+      "name": "هندسة الاتصالات والحاسب",
+      "en": "Telecom & Computer",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "bm",
+      "code": "BM",
+      "name": "الهندسة الطبية الحيوية",
+      "en": "Biomedical",
+      "color": "#fb7185"
+    },
+    {
+      "id": "sa",
+      "code": "SA",
+      "name": "العمارة المستدامة",
+      "en": "Sustainable Architecture",
+      "color": "#60a5fa"
+    }
+  ],
+  "entries": [
+    {
+      "level": 1,
+      "dept": "ai",
+      "path": "ai-1.json",
+      "status": "available"
+    }
+  ]
+}
