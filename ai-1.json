@@ -1,0 +1,673 @@
+{
+  "subjects": [
+    {
+      "name": "Math 1",
+      "description": "الرياضيات الهندسية",
+      "groups": [
+        {
+          "name": "محاضرات التفاضل دكتور رضا عبده",
+          "items": [
+            {
+              "title": "تفاضل دكتور رضا عبده 1",
+              "url": "https://www.youtube.com/watch?v=V8y4sNmbfF8"
+            },
+            {
+              "title": "تفاضل دكتور رضا عبده 2",
+              "url": "https://www.youtube.com/watch?v=WaNfTyNy91A"
+            },
+            {
+              "title": "تفاضل دكتور رضا عبده 3",
+              "url": "https://www.youtube.com/watch?v=SCeCncgFjLo"
+            },
+            {
+              "title": "تفاضل دكتور رضا عبده 4",
+              "url": "https://www.youtube.com/watch?v=36X6_xkxzoE"
+            },
+            {
+              "title": "تفاضل 5",
+              "url": "https://www.youtube.com/watch?v=IzjjVi0lZHQ"
+            },
+            {
+              "title": "تفاضل 6",
+              "url": "https://www.youtube.com/watch?v=400vTlBsM5Y"
+            },
+            {
+              "title": "تفاضل 7",
+              "url": "https://www.youtube.com/watch?v=HdL2biUQGxA"
+            },
+            {
+              "title": "تفاضل 8",
+              "url": "https://www.youtube.com/watch?v=2kvVYmiwrCU"
+            },
+            {
+              "title": "تفاضل 9",
+              "url": "https://www.youtube.com/watch?v=8SOloFaGTqU"
+            },
+            {
+              "title": "تفاضل 10",
+              "url": "https://www.youtube.com/watch?v=fWtrKGTUjMI"
+            },
+            {
+              "title": "تفاضل 11",
+              "url": "https://www.youtube.com/watch?v=ifZqyE3Fq34"
+            },
+            {
+              "title": "تفاضل 12",
+              "url": "https://www.youtube.com/watch?v=RTOB4M_cxVc"
+            },
+            {
+              "title": "تفاضل 12",
+              "url": "https://www.youtube.com/watch?v=0f2DrG4eySs"
+            },
+            {
+              "title": "تفاضل 13",
+              "url": "https://www.youtube.com/watch?v=w70tbRM8bZ0"
+            },
+            {
+              "title": "تفاضل 14",
+              "url": "https://www.youtube.com/watch?v=Du6Ya0L-sXs"
+            },
+            {
+              "title": "تفاضل 15",
+              "url": "https://www.youtube.com/watch?v=GtcHBS52Guc"
+            },
+            {
+              "title": "تفاضل 16",
+              "url": "https://www.youtube.com/watch?v=pjasLizhn3Q"
+            },
+            {
+              "title": "تفاضل 17",
+              "url": "https://www.youtube.com/watch?v=pjasLizhn3Q"
+            },
+            {
+              "title": "تفاضل 18",
+              "url": "https://www.youtube.com/watch?v=_e5lTu_IUbA"
+            },
+            {
+              "title": "تفاضل 19",
+              "url": "https://www.youtube.com/watch?v=Gvxge5MvShw"
+            },
+            {
+              "title": "تفاضل 20",
+              "url": "https://www.youtube.com/watch?v=XX3CVgMPuXE"
+            },
+            {
+              "title": "تفاضل 21",
+              "url": "https://www.youtube.com/watch?v=NCPBPaE1-OE"
+            },
+            {
+              "title": "تفاضل 22",
+              "url": "https://www.youtube.com/watch?v=Vd9sD02n9Ws"
+            },
+            {
+              "title": "تفاضل 23",
+              "url": "https://www.youtube.com/watch?v=457x01OjXt0"
+            },
+            {
+              "title": "تفاضل 24",
+              "url": "https://www.youtube.com/watch?v=S4qeDCOI1DQ"
+            },
+            {
+              "title": "تفاضل 25",
+              "url": "https://www.youtube.com/watch?v=uBitKmfFINs"
+            },
+            {
+              "title": "تفاضل 26",
+              "url": "https://www.youtube.com/watch?v=7FNSEs3UYyw"
+            }
+          ]
+        },
+        {
+          "name": "محاضرات الجبر دكتور رضا عبده",
+          "items": [
+            {
+              "title": "محاضرة 1",
+              "url": "https://www.youtube.com/watch?v=z1P5DcblvrU"
+            },
+            {
+              "title": "محاضرة 2",
+              "url": "https://www.youtube.com/watch?v=si6PxFvv2xs"
+            },
+            {
+              "title": "محاضرة 3",
+              "url": "https://www.youtube.com/watch?v=tpa4Y16tAqU"
+            },
+            {
+              "title": "محاضرة 4",
+              "url": "https://www.youtube.com/watch?v=KW2fRTEqV_M"
+            },
+            {
+              "title": "محاضرة 5",
+              "url": "https://www.youtube.com/watch?v=1dgdZJz80zI"
+            },
+            {
+              "title": "محاضرة 6",
+              "url": "https://www.youtube.com/watch?v=tFqPK18KX-U"
+            },
+            {
+              "title": "محاضرة 7",
+              "url": "https://www.youtube.com/watch?v=Du6Ya0L-sXs"
+            },
+            {
+              "title": "محاضرة 8",
+              "url": "https://www.youtube.com/watch?v=DCbqea-M9X0"
+            },
+            {
+              "title": "محاضرة 9",
+              "url": "https://www.youtube.com/watch?v=uzxphSUf5g8"
+            },
+            {
+              "title": "محاضرة 10",
+              "url": "https://www.youtube.com/watch?v=fuBtwJ5vtDo"
+            },
+            {
+              "title": "محاضرة 11",
+              "url": "https://www.youtube.com/watch?v=OA38xMRm0uM"
+            },
+            {
+              "title": "محاضرة 12",
+              "url": "https://www.youtube.com/watch?v=2T88a_4HbX0"
+            },
+            {
+              "title": "محاضرة 13",
+              "url": "https://www.youtube.com/watch?v=tUbnj5xC2ts"
+            },
+            {
+              "title": "محاضرة 14",
+              "url": "https://www.youtube.com/watch?v=M7EMu0Cnxms"
+            },
+            {
+              "title": "محاضرة 15",
+              "url": "https://www.youtube.com/watch?v=fPu6HSL8X8k"
+            },
+            {
+              "title": "محاضرة 16",
+              "url": "https://www.youtube.com/watch?v=pOIsXoaowxI"
+            },
+            {
+              "title": "محاضرة 17",
+              "url": "https://www.youtube.com/watch?v=uBitKmfFINs"
+            },
+            {
+              "title": "محاضرة 18",
+              "url": "https://www.youtube.com/watch?v=7FNSEs3UYyw"
+            }
+          ]
+        },
+        {
+          "name": "درايف",
+          "items": [
+            {
+              "title": "حكومي",
+              "url": "https://drive.google.com/drive/u/0/folders/1JswKpwZpafKV7NTnaiSmFb7Z_VIUbjjY"
+            },
+            {
+              "title": "الاهلية",
+              "url": "https://drive.google.com/drive/folders/1bNI6FRYlkzd8Wys5dQgxs7vNI6SGEm3H"
+            }
+          ]
+        },
+        {
+          "name": "امتحانات سابقة",
+          "items": [
+            {
+              "title": "امتحانات سابقة",
+              "url": "https://drive.google.com/drive/folders/1Q9ADwtaLNx9_NGFTs1PFTkUbWPhWDMLn?usp=drive_link"
+            }
+          ]
+        },
+        {
+          "name": "شيتات خارجية",
+          "items": []
+        }
+      ]
+    },
+    {
+      "name": "Physics 1",
+      "description": "الفيزياء",
+      "groups": [
+        {
+          "name": "محاضرات (Properties of Materials) م.محمد ناجي",
+          "items": [
+            {
+              "title": "ch1",
+              "url": "https://www.youtube.com/watch?v=ntsOBZ9yGXA"
+            },
+            {
+              "title": "ch2",
+              "url": "https://www.youtube.com/watch?v=6dPs1N7z6QU"
+            },
+            {
+              "title": "ch3",
+              "url": "https://www.youtube.com/watch?v=LACsReLzZR4"
+            },
+            {
+              "title": "ch4",
+              "url": "https://www.youtube.com/watch?v=YJj0dAhtgAM"
+            },
+            {
+              "title": "ch5",
+              "url": "https://www.youtube.com/watch?v=zC9LkSJQ1wE"
+            }
+          ]
+        },
+        {
+          "name": "محاضرات (Properties of Materials) د/مروه عبدالوهاب",
+          "items": [
+            {
+              "title": "محاضرة 1",
+              "url": "https://drive.google.com/file/d/19F3tZ8s9aeJIOGLeD-5NEeC3KjjwILfI/view"
+            },
+            {
+              "title": "محاضرة 2",
+              "url": "https://drive.google.com/file/d/1kDEktmug1mm15LZn5oN-VJa2DsWEaZXb/view"
+            },
+            {
+              "title": "محاضرة 3",
+              "url": "https://drive.google.com/file/d/14GEBYT_yXVtBAZRjXmn6bs5TYw2AGYXD/view"
+            },
+            {
+              "title": "محاضرة 4",
+              "url": "https://drive.google.com/file/d/1PCBUbxTy-C4vvMFhzOvAldoIcaX2X0pt/view"
+            },
+            {
+              "title": "محاضرة 5",
+              "url": "https://drive.google.com/file/d/1wSQspylr_Yf3SzA6rx5Q5Rjbx_MxEYo7/view"
+            },
+            {
+              "title": "محاضرة 6",
+              "url": "https://drive.google.com/file/d/1wKNp38dM522BcPU0jXdx1YAFpNG24Jeg/view"
+            },
+            {
+              "title": "محاضرة 7",
+              "url": "https://drive.google.com/file/d/1OpSRyqdZ-IqQGWz6KPFbgofN_mY9wbnE/view"
+            },
+            {
+              "title": "محاضرة 8",
+              "url": "https://drive.google.com/file/d/1ymLsr5F3Cds2g3XderELAiKXQXgJ_WXG/view"
+            }
+          ]
+        },
+        {
+          "name": "محاضرات (Heat & Thermodynamics) م.محمد ناجي",
+          "items": [
+            {
+              "title": "محاضرة 1",
+              "url": "https://www.youtube.com/watch?v=T22DqnpwyaE"
+            },
+            {
+              "title": "محاضرة 2",
+              "url": "https://www.youtube.com/watch?v=_DGTSpy-9so"
+            },
+            {
+              "title": "محاضرة 3",
+              "url": "https://www.youtube.com/watch?v=1nupXi18F1U"
+            },
+            {
+              "title": "محاضرة 4",
+              "url": "https://www.youtube.com/watch?v=rZ60bKe6CRc"
+            }
+          ]
+        },
+        {
+          "name": "محاضرات (Heat & Thermodynamics) د/مروه عبدالوهاب",
+          "items": [
+            {
+              "title": "محاضرة 1",
+              "url": "https://drive.google.com/file/d/19nPAI2HixM4HWS2kfskYUSwrjrNu9jWD/view"
+            },
+            {
+              "title": "محاضرة 2",
+              "url": "https://drive.google.com/file/d/11nFX4a_Q3xBJsXweFKWvGnW0x_msJxTw/view"
+            },
+            {
+              "title": "محاضرة 3",
+              "url": "https://drive.google.com/file/d/1ZsSNKG_TKBAV_vrWYBSReneusoed4EHo/view"
+            },
+            {
+              "title": "محاضرة 4",
+              "url": "https://drive.google.com/file/d/1gWlL3UlOfWVGFM6dP9tc288lmA-NCgRX/view"
+            },
+            {
+              "title": "محاضرة 5",
+              "url": "https://drive.google.com/file/d/1IV9km7bAn5pI7tifg0IxtvPRweEDbTa3/view"
+            },
+            {
+              "title": "محاضرة 6",
+              "url": "https://drive.google.com/file/d/1E22aLSY-cjuze5H60YFAKRSrRy4Kl27G/view"
+            }
+          ]
+        },
+        {
+          "name": "درايف الحكومي",
+          "items": []
+        },
+        {
+          "name": "درايف",
+          "items": [
+            {
+              "title": "الحكومي",
+              "url": "https://drive.google.com/drive/u/0/folders/1KQ_4rV5J3slPvql893gOHPymXD8n2q3B"
+            },
+            {
+              "title": "الاهلية",
+              "url": "https://drive.google.com/drive/folders/1V_eCJfaqwio4RGTJQaZhRZJfJ9UUxCLl"
+            }
+          ]
+        },
+        {
+          "name": "امتحانات سابقة",
+          "items": [
+            {
+              "title": "امتحانات سابقة",
+              "url": "https://drive.google.com/drive/folders/1dLcnH-N0xrv-qAKLJZoEgs62VB5O-C51?usp=drive_link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mechanics",
+      "description": "الميكانيكا الهندسية",
+      "groups": [
+        {
+          "name": "محاضرات دكتور رضا عبده",
+          "items": [
+            {
+              "title": "محاضرة 1",
+              "url": "https://www.youtube.com/watch?v=sPJm0QfZKAM"
+            },
+            {
+              "title": "محاضرة 2",
+              "url": "https://www.youtube.com/watch?v=W7iUdV-Xkbo"
+            },
+            {
+              "title": "محاضرة 3",
+              "url": "https://www.youtube.com/watch?v=oaIrR6AKmUY"
+            },
+            {
+              "title": "محاضرة 4",
+              "url": "https://www.youtube.com/watch?v=fpsbGH-bYZU"
+            },
+            {
+              "title": "محاضرة 5",
+              "url": "https://www.youtube.com/watch?v=2r3uzo3n0RQ"
+            },
+            {
+              "title": "محاضرة 6",
+              "url": "https://www.youtube.com/watch?v=FlnFbIM4jUk"
+            },
+            {
+              "title": "محاضرة 7",
+              "url": "https://www.youtube.com/watch?v=8yAJ8x8nIoc"
+            },
+            {
+              "title": "محاضرة 8",
+              "url": "https://www.youtube.com/watch?v=8yAJ8x8nIoc"
+            },
+            {
+              "title": "محاضرة 9",
+              "url": "https://www.youtube.com/watch?v=n5orRK8jNiA"
+            },
+            {
+              "title": "محاضرة 10",
+              "url": "https://www.youtube.com/watch?v=pMaK9Jghiu4"
+            },
+            {
+              "title": "محاضرة 11",
+              "url": "https://www.youtube.com/watch?v=AoNGp_SXjiU"
+            },
+            {
+              "title": "محاضرة 12",
+              "url": "https://www.youtube.com/watch?v=_oysN5Ydh-M"
+            },
+            {
+              "title": "محاضرة 13",
+              "url": "https://www.youtube.com/watch?v=Kppl2I6iCPU"
+            },
+            {
+              "title": "محاضرة 14",
+              "url": "https://www.youtube.com/watch?v=BS3gUHFyZu0"
+            },
+            {
+              "title": "محاضرة 15",
+              "url": "https://www.youtube.com/watch?v=HyukKrJW0H8"
+            },
+            {
+              "title": "محاضرة 16",
+              "url": "https://www.youtube.com/watch?v=CWL_AyjfTvs"
+            },
+            {
+              "title": "محاضرة 17",
+              "url": "https://www.youtube.com/watch?v=knAzMUiDJRY"
+            },
+            {
+              "title": "محاضرة 18",
+              "url": "https://www.youtube.com/watch?v=l27dddqtFhY"
+            }
+          ]
+        },
+        {
+          "name": "درايف",
+          "items": [
+            {
+              "title": "الحكومي",
+              "url": "https://drive.google.com/drive/u/0/folders/129RcSCUR0_04j8FzAR13UrnI0xgpayfp"
+            }
+          ]
+        },
+        {
+          "name": "امتحانات سابقة",
+          "items": [
+            {
+              "title": "امتحانات سابقة",
+              "url": "https://drive.google.com/drive/folders/1IC0NstlYpNHPV2imO3GXglDP2dAES-q0?usp=drive_link"
+            }
+          ]
+        },
+        {
+          "name": "شيتات خارجية",
+          "items": [
+            {
+              "title": "sheet 1 statics PME",
+              "file": "uploads/mechanics-sheet-1.pdf"
+            },
+            {
+              "title": "Sheet 2 ststics PME",
+              "file": "uploads/mechanics-sheet-2.pdf"
+            },
+            {
+              "title": "sheet 3 statics PME",
+              "file": "uploads/mechanics-sheet-3.pdf"
+            },
+            {
+              "title": "sheet 4 moments",
+              "file": "uploads/mechanics-sheet-4.pdf"
+            },
+            {
+              "title": "Sheet equilibrium of rigid body",
+              "file": "uploads/mechanics-sheet-5.pdf"
+            },
+            {
+              "title": "sheet friction",
+              "file": "uploads/mechanics-sheet-6.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Principles of Engineering Manufacturing",
+      "description": "مبادئ التصنيع الهندسي",
+      "groups": [
+        {
+          "name": "امتحانات سابقة",
+          "items": [
+            {
+              "title": "امتحانات سابقة",
+              "url": "https://drive.google.com/drive/folders/1bmnrzLIQmE80abqDLcx3LhHhUu2IcNEF?usp=drive_link"
+            }
+          ]
+        },
+        {
+          "name": "درايف",
+          "items": [
+            {
+              "title": "الاهلية",
+              "url": "https://drive.google.com/drive/folders/1YRzWChHiDJdp3KfuyteRJlJEtsygjwls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Computer Systems",
+      "description": "نظم الحاسب",
+      "groups": [
+        {
+          "name": "درايف",
+          "items": [
+            {
+              "title": "الاهلية",
+              "url": "https://drive.google.com/drive/folders/12ccLQN9Fo4viAtmCbOemVnGKOFBLhH1c"
+            }
+          ]
+        },
+        {
+          "name": "امتحانات سابقة",
+          "items": [
+            {
+              "title": "امتحانات سابقة",
+              "url": "https://drive.google.com/drive/folders/1q0hkGG7jOjP_qFZVEdAIM2poTnqH79Fw?usp=drive_link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Engineering Chemistry",
+      "description": "الكيمياء الهندسية",
+      "groups": [
+        {
+          "name": "Lectures د/ريهام مجدي",
+          "items": [
+            {
+              "title": "محاضرة 1",
+              "url": "https://www.youtube.com/watch?v=8wQq_aAn0To"
+            },
+            {
+              "title": "محاضرة 2",
+              "url": "https://www.youtube.com/watch?v=Kewsa2Zds98"
+            },
+            {
+              "title": "محاضرة 3",
+              "url": "https://www.youtube.com/watch?v=DIk2I1am2gw"
+            },
+            {
+              "title": "محاضرة 4",
+              "url": "https://www.youtube.com/watch?v=5jg4RW9Vj74"
+            },
+            {
+              "title": "محاضرة 5",
+              "url": "https://www.youtube.com/watch?v=bxy4tPPJ2hI"
+            },
+            {
+              "title": "محاضرة 6",
+              "url": "https://www.youtube.com/watch?v=KCGUNS8IBv0"
+            },
+            {
+              "title": "محاضرة 7",
+              "url": "https://www.youtube.com/watch?v=5ju4BYFPF2Q"
+            },
+            {
+              "title": "محاضرة 8",
+              "url": "https://www.youtube.com/watch?v=OJfAVMQ6zbI"
+            },
+            {
+              "title": "محاضرة 9",
+              "url": "https://www.youtube.com/watch?v=0MtAQZ7_RpA"
+            },
+            {
+              "title": "محاضرة 10",
+              "url": "https://www.youtube.com/watch?v=OOTfZl2JffE"
+            },
+            {
+              "title": "محاضرة 11",
+              "url": "https://www.youtube.com/watch?v=qg8_CR4RVJQ"
+            }
+          ]
+        },
+        {
+          "name": "Lectures د/محمد الحلواني",
+          "items": [
+            {
+              "title": "محاضرة 1",
+              "url": "https://drive.google.com/file/d/1TWjcXrDEOa6LHrqk7-E-2E8oOVafVrCy/view"
+            },
+            {
+              "title": "محاضرة 2",
+              "url": "https://drive.google.com/file/d/11uBgfFSjZ3kiAhncuXmzQYBt8OpNT7ad/view"
+            },
+            {
+              "title": "محاضرة 3",
+              "url": "https://drive.google.com/file/d/1Q12a3VwP9OZU8ojoGOiSl0T1lGz2XXxS/view"
+            },
+            {
+              "title": "محاضرة 4",
+              "url": "https://drive.google.com/file/d/1lDtrZiJ-d0NWDnFnfJqEd8rionh-wHp7/view"
+            },
+            {
+              "title": "محاضرة 5",
+              "url": "https://drive.google.com/file/d/1k2AIMZzLzYAHrxloo6_QjWBf_TWjuviT/view"
+            },
+            {
+              "title": "محاضرة 6",
+              "url": "https://youtu.be/sVj70uRb5Bw?si=B4NkXJ79aXdtwiVg"
+            }
+          ]
+        },
+        {
+          "name": "درايف",
+          "items": [
+            {
+              "title": "الحكومي",
+              "url": "https://drive.google.com/drive/u/0/folders/1UPCQtKiUhknvfcYustqAI6OyT7kUWs5f"
+            },
+            {
+              "title": "الاهلية",
+              "url": "https://teams.cloud.microsoft/l/channel/19%3A1DCMemo7aaci3iodVuaTLtcphe1Hcdu0ZT_sRLZnEbU1%40thread.tacv2/General?groupId=b0929e7e-47e4-4327-80e4-45de6228164d&tenantId=b71b9fdb-41c6-46ba-a36f-63a5bed1c5ed"
+            }
+          ]
+        },
+        {
+          "name": "امتحانات سابقة",
+          "items": [
+            {
+              "title": "امتحانات سابقة",
+              "url": "https://drive.google.com/drive/folders/1h4ofOSOPf0HkBAukSsJDW_y8TxUEzJzd?usp=drive_link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "English",
+      "description": "اللغة الإنجليزية",
+      "groups": [
+        {
+          "name": "درايف الحكومي ملخصات وامتحانات وسكاشن وبصمجيات رؤف",
+          "items": [
+            {
+              "title": "درايف",
+              "url": "https://drive.google.com/drive/u/0/folders/1ac6EDdVqU4KfbMdPY_eOv_TJ7J3oykF9"
+            },
+            {
+              "title": "رؤف",
+              "url": "https://drive.google.com/file/d/1hfJ1Z1Wrr9kIDOE2y_jiBxrcOF0Hf0md/view?usp=sharing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
