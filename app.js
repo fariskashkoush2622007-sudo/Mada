@@ -26,6 +26,12 @@
   }
 
   function deptOf(id) { return (S.catalog.departments || []).filter(function (d) { return d.id === id; })[0] || null; }
+  function termName(n) { return n === 2 ? 'الترم الثاني' : 'الترم الأول'; }
+  function generalLabel() { return 'هندسة عامة'; }
+  function choiceLabel() {
+    var d = deptOf(S.choice.dept);
+    return levelName(S.choice.level) + ' · ' + (d ? d.name : generalLabel()) + ' · ' + termName(S.choice.term || 1);
+  }
   function levelName(n) { var l = (S.catalog.levels || []).filter(function (x) { return x.n === n; })[0]; return l ? l.name : ('المستوى ' + n); }
   function entryFor(level, dept) {
     if (!S.catalog) return null;
@@ -37,7 +43,7 @@
   }
 
   /* ---------- progress ---------- */
-  function progKey() { return 'mada:prog:' + S.choice.dept + ':' + S.choice.level; }
+  function progKey() { return 'mada:prog:' + S.choice.dept + ':' + S.choice.level + ':' + (S.choice.term || 1); }
   function loadProgress() { S.progress = lsGet(progKey(), {}); }
   function key(si, gi, ii) { return si + '|' + gi + '|' + ii; }
   function isDone(k) { return !!S.progress[k]; }
@@ -109,6 +115,7 @@
     var links = [
       ['#/', 'الرئيسية', 'home'],
       ['#/library', 'المكتبة', 'library'],
+      ['#/plan', 'خطتي', 'plan'],
       ['#/space', 'مساحتي', 'space']
     ];
     $top.innerHTML = brandHtml()
@@ -138,7 +145,7 @@
     }
     var mob = document.getElementById('mobnav');
     if (mob) {
-      mob.innerHTML = [['#/space', 'مساحتي'], ['#/library', 'المكتبة'], ['#/start', 'تغيير المستوى'], ['#/', 'الرئيسية']]
+      mob.innerHTML = [['#/plan', 'خطتي'], ['#/space', 'مساحتي'], ['#/library', 'المكتبة'], ['#/start', 'تغيير المستوى'], ['#/', 'الرئيسية']]
         .map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('');
     }
   }
@@ -153,11 +160,12 @@
       + '<div class="side-label">YOUR SPACE / مساحتك</div>'
       + '<div class="side-link ' + (active === 'overview' ? 'selected' : '') + '" data-go="#/space"><b>⌂</b> نظرة عامة</div>'
       + '<div class="side-link ' + (active === 'library' ? 'selected' : '') + '" data-go="#/library"><b>▤</b> المكتبة الأكاديمية</div>'
+      + '<div class="side-link ' + (active === 'plan' ? 'selected' : '') + '" data-go="#/plan"><b>✎</b> خطة مذاكرة</div>'
       + '<div class="side-link ' + (active === 'subject' ? 'selected' : '') + '" data-go="#/library"><b>◫</b> موادك الدراسية</div>'
       + '<div class="side-label">MADA / مدى</div>'
       + '<div class="side-link" data-go="#/"><b>⌂</b> الصفحة الرئيسية</div>'
       + '<div class="side-link" data-wa="1"><b>✆</b> تواصل معنا</div>'
-      + '<div class="side-chip" data-go="#/start"><strong>' + esc(levelName(S.choice.level)) + ' · ' + esc(d ? d.name.replace('هندسة ', '') : '') + '</strong><small>تغيير المستوى أو التخصص ↗</small></div>'
+      + '<div class="side-chip" data-go="#/start"><strong>' + esc(levelName(S.choice.level)) + ' · ' + esc(d ? d.name.replace('هندسة ', '') : generalLabel()) + '</strong><small>' + esc(termName(S.choice.term || 1)) + ' · تغيير المستوى أو الترم ↗</small></div>'
       + '</aside>';
   }
   function bindSide() {
@@ -246,55 +254,53 @@
   /* ---------- picker ---------- */
   function renderPicker() {
     renderChrome('');
-    var pick = { level: S.choice ? S.choice.level : null, dept: S.choice ? S.choice.dept : null };
+    var pick = { level: S.choice ? S.choice.level : null, term: S.choice ? (S.choice.term || 1) : null };
     var lvls = (S.catalog.levels || []).map(function (l) {
-      return '<span class="lvl" data-lvl="' + l.n + '">' + esc(l.name) + '</span>';
+      var e = entryFor(l.n, 'general');
+      var n = e ? (S.counts[e.path] || 0) : 0;
+      return '<span class="lvl" data-lvl="' + l.n + '">' + esc(l.name)
+        + '<i class="lvl-n">' + (n ? 'متاح · ' + ar(n) + ' مصدر' : 'قريبًا') + '</i></span>';
     }).join('');
+    var terms = '<span class="term-chip" data-term="1">الترم الأول<i>متاح الآن</i></span>'
+      + '<span class="term-chip off" data-term="2">الترم الثاني<i>قريبًا</i></span>';
     var depts = (S.catalog.departments || []).map(function (d) {
       return '<div class="dept off" data-dept="' + d.id + '"><div class="hex">' + esc(d.code) + '</div>'
-        + '<h3>' + esc(d.name) + '</h3><p class="en">' + esc(d.en) + '</p><span class="st">اختار المستوى أولًا</span></div>';
+        + '<h3>' + esc(d.name) + '</h3><p class="en">' + esc(d.en) + '</p><span class="st">بعد المستوى صفر · قريبًا</span></div>';
     }).join('');
 
     $app.innerHTML = mobNav() + '<section class="screen active"><div class="shell picker">'
       + '<span class="pbadge">' + esc(S.site.faculty) + '</span>'
-      + '<h1>اختار <em>مستواك وتخصصك</em></h1>'
-      + '<p class="psub">' + esc(S.site.tagline) + '. اختار مرة واحدة، وهنفتكر اختيارك على جهازك.</p>'
-      + '<div class="step"><div class="step-t"><b>1</b><span>المستوى الدراسي</span><small>اختار مستواك</small></div><div class="lvls">' + lvls + '</div></div>'
-      + '<div class="step"><div class="step-t"><b>2</b><span>التخصص</span><small>اختار تخصصك</small></div><div class="depts">' + depts + '</div></div>'
-      + '<div class="go"><button id="gobtn" disabled>دخول المكتبة</button><p>تقدر تغيّر المستوى أو التخصص في أي وقت من الشريط الجانبي.</p></div>'
+      + '<h1>ابدأ من <em>المستوى صفر</em></h1>'
+      + '<p class="psub">كل مواد المستوى صفر — هندسة عامة — متاحة للجميع. التخصص بتختاره بعد كده، ومواد التخصصات هتنزل قريبًا.</p>'
+      + '<div class="step"><div class="step-t"><b>1</b><span>المستوى الدراسي</span><small>هندسة عامة</small></div><div class="lvls">' + lvls + '</div></div>'
+      + '<div class="step"><div class="step-t"><b>2</b><span>الترم</span><small>اختار الترم</small></div><div class="terms">' + terms + '</div></div>'
+      + '<div class="step"><div class="step-t"><b>3</b><span>التخصص</span><small>بعد المستوى صفر</small></div><div class="depts">' + depts + '</div></div>'
+      + '<div class="go"><button id="gobtn" disabled>دخول المكتبة</button><p>تقدر تغيّر الترم أو المستوى في أي وقت من الشريط الجانبي.</p></div>'
       + '</div></section>';
 
     var lvlEls = Array.prototype.slice.call(document.querySelectorAll('.lvl'));
-    var deptEls = Array.prototype.slice.call(document.querySelectorAll('.dept'));
+    var termEls = Array.prototype.slice.call(document.querySelectorAll('.term-chip'));
     var btn = document.getElementById('gobtn');
 
     function refresh() {
-      deptEls.forEach(function (el) {
-        var id = el.dataset.dept;
-        var e = pick.level ? entryFor(pick.level, id) : null;
-        var st = el.querySelector('.st');
-        el.classList.remove('off', 'pick', 'on');
-        if (!pick.level) { el.classList.add('off'); st.textContent = 'اختار المستوى أولًا'; }
-        else if (e) {
-          el.classList.add('pick'); if (pick.dept === id) el.classList.add('on');
-          var n = S.counts[e.path] || 0;
-          st.textContent = 'متاح الآن' + (n ? ' · ' + n + ' مصدر' : '');
-        } else { el.classList.add('off'); st.textContent = 'قريبًا'; }
-      });
-      var ok = pick.level && pick.dept && entryFor(pick.level, pick.dept);
+      lvlEls.forEach(function (x) { x.classList.toggle('on', +x.dataset.lvl === pick.level); });
+      termEls.forEach(function (x) { x.classList.toggle('on', !x.classList.contains('off') && +x.dataset.term === pick.term); });
+      var ok = pick.level !== null && pick.term === 1 && entryFor(pick.level, 'general');
       btn.className = ok ? 'on' : '';
       btn.disabled = !ok;
-      lvlEls.forEach(function (x) { x.classList.toggle('on', +x.dataset.lvl === pick.level); });
     }
     lvlEls.forEach(function (el) {
-      el.addEventListener('click', function () { pick.level = +el.dataset.lvl; pick.dept = null; refresh(); });
+      el.addEventListener('click', function () { pick.level = +el.dataset.lvl; refresh(); });
     });
-    deptEls.forEach(function (el) {
-      el.addEventListener('click', function () { if (!el.classList.contains('pick')) return; pick.dept = el.dataset.dept; refresh(); });
+    termEls.forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (el.classList.contains('off')) { toast('الترم الثاني هينزل قريبًا'); return; }
+        pick.term = +el.dataset.term; refresh();
+      });
     });
     btn.addEventListener('click', function () {
-      if (!entryFor(pick.level, pick.dept)) return;
-      S.choice = { level: pick.level, dept: pick.dept };
+      if (!entryFor(pick.level, 'general')) return;
+      S.choice = { level: pick.level, dept: 'general', term: pick.term || 1 };
       lsSet('mada:choice', S.choice);
       loadLibrary().then(function () { location.hash = '#/space'; });
     });
@@ -363,10 +369,10 @@
     $app.innerHTML = mobNav() + '<section class="screen active"><div class="workspace">'
       + sideHtml('overview')
       + '<div class="work-main"><div class="work-top"><div class="crumb">MADA / YOUR SPACE / OVERVIEW</div>'
-      + '<div class="user-chip"><span>' + esc(d ? d.name : '') + '</span><span class="avatar">م</span></div></div>'
+      + '<div class="user-chip"><span>' + esc(d ? d.name : generalLabel()) + '</span><span class="avatar">م</span></div></div>'
       + '<div class="greeting"><div><div class="section-kicker">' + todayLabel() + '</div><h1>أهلًا بك في مساحتك.</h1>'
       + '<p>خطوة صغيرة اليوم تصنع مدى أبعد غدًا.</p></div>'
-      + '<div class="term">' + esc(levelName(S.choice.level)) + '<br><b class="en">' + esc(S.site.year) + ' / ' + esc(S.site.year + 1) + '</b></div></div>'
+      + '<div class="term">' + esc(levelName(S.choice.level)) + '<br><b>' + esc(termName(S.choice.term || 1)) + '</b></div></div>'
       + '<div class="dashboard-grid">'
       + '<div><div class="panel"><div class="panel-head"><h3>تابع من حيث وصلت</h3><a href="#/library">كل المواد ↗</a></div>' + cont + '</div>'
       + '<div class="panel"><div class="panel-head"><h3>مساراتك الدراسية</h3><a href="#/library">عرض الكل ↗</a></div>' + minis + '</div></div>'
@@ -402,10 +408,10 @@
       + '<div class="section-kicker">THE KNOWLEDGE COLLECTION / 01</div>'
       + '<h1 class="page-title">المكتبة الأكاديمية.</h1>'
       + '<p class="page-sub">مساحة مفتوحة للمحتوى التعليمي. اختر مسارك، وانتقل بين المواد والأقسام والمصادر.</p>'
-      + '<div class="catalog-path">المكتبة <span>／</span> جامعة المنصورة الأهلية <span>／</span> كلية الهندسة <span>／</span> ' + esc(levelName(S.choice.level)) + ' <span>／</span> ' + esc(d ? d.name : '') + '</div>'
+      + '<div class="catalog-path">المكتبة <span>／</span> جامعة المنصورة الأهلية <span>／</span> كلية الهندسة <span>／</span> ' + esc(levelName(S.choice.level)) + ' <span>／</span> ' + esc(d ? d.name : generalLabel()) + ' <span>／</span> ' + esc(termName(S.choice.term || 1)) + '</div>'
       + '<div class="catalog-hero"><div><div class="section-kicker">FEATURED COLLECTION</div>'
-      + '<h2>' + esc(d ? d.name : '') + '</h2><p>' + esc(S.site.faculty) + ' · ' + esc(levelName(S.choice.level)) + '</p></div>'
-      + '<div class="big-en">' + esc(d ? d.code : 'MADA') + '</div></div>'
+      + '<h2>' + esc(d ? d.name : generalLabel()) + '</h2><p>' + esc(S.site.faculty) + ' · ' + esc(levelName(S.choice.level)) + ' · ' + esc(termName(S.choice.term || 1)) + '</p></div>'
+      + '<div class="big-en">' + esc(d ? d.code : 'GE') + '</div></div>'
       + '<div class="panel-head"><h3>مواد ' + esc(levelName(S.choice.level)) + '</h3><span class="en" style="font-size:10px;color:var(--muted)">' + (S.lib.subjects || []).length + ' SUBJECTS</span></div>'
       + '<div class="catalog-grid">' + items + '</div>'
       + '</div></div></section>';
@@ -485,6 +491,188 @@
     bindSide();
   }
 
+
+  /* ---------- study planner ---------- */
+  var PLAN_KEY = 'mada:plan';
+  var KIND_MIN = { 'فيديو': 18, 'PDF': 30, 'درايف': 25, 'رابط': 10 };
+
+  function planCfg() { return lsGet(PLAN_KEY, { subjects: [], days: 7, hours: 2, start: '' }); }
+  function saveCfg(c) { lsSet(PLAN_KEY, c); }
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(iso, n) { var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dayLabel(iso) {
+    var d = new Date(iso + 'T00:00:00');
+    var wd = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var mo = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    return wd[d.getDay()] + ' ' + ar(d.getDate()) + ' ' + mo[d.getMonth()];
+  }
+  function dayOpts(list, cur) {
+    return list.map(function (n) { return '<option value="' + n + '"' + (+cur === n ? ' selected' : '') + '>' + ar(n) + ' أيام</option>'; }).join('');
+  }
+  function hourOpts(cur) {
+    return [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6].map(function (n) {
+      return '<option value="' + n + '"' + (+cur === n ? ' selected' : '') + '>' + ar(n) + ' ساعة</option>';
+    }).join('');
+  }
+  function planUnits(sis) {
+    var units = [];
+    sis.forEach(function (si) {
+      var s = (S.lib.subjects || [])[si]; if (!s) return;
+      (s.groups || []).forEach(function (g, gi) {
+        (g.items || []).forEach(function (it, ii) {
+          var k = itemKind(it);
+          units.push({
+            si: si, gi: gi, ii: ii,
+            subject: s.name, code: codeOf(s.name, si),
+            group: g.name || '', title: it.title || 'مصدر',
+            kind: k[0], kindName: k[1], min: KIND_MIN[k[1]] || 15
+          });
+        });
+      });
+    });
+    return units;
+  }
+  function buildPlan(cfg) {
+    var units = planUnits(cfg.subjects || []);
+    var cap = Math.max(30, Math.round(cfg.hours * 60));
+    var days = [], reviews = {}, ui = 0;
+    var totalMin = units.reduce(function (a, u) { return a + u.min; }, 0);
+    for (var d = 0; d < cfg.days; d++) {
+      var tasks = [], used = 0, guard = 0;
+      (reviews[d] || []).forEach(function (r) { if (used + r.min <= cap) { tasks.push(r); used += r.min; } });
+      while (ui < units.length && guard < 300) {
+        guard++;
+        var u = units[ui];
+        var hasStudy = tasks.some(function (t) { return t.type === 'study'; });
+        if (used + u.min > cap && hasStudy) break;
+        tasks.push({ type: 'study', u: u, min: u.min });
+        used += u.min;
+        [1, 3].forEach(function (off) {
+          var target = d + off;
+          if (target < cfg.days) {
+            reviews[target] = reviews[target] || [];
+            reviews[target].push({ type: 'review', min: 8, label: u.title, code: u.code, fromDay: d });
+          }
+        });
+        ui++;
+      }
+      days.push({ tasks: tasks, used: used });
+    }
+    return { units: units, days: days, planned: ui, total: units.length, totalMin: totalMin, cap: cap };
+  }
+  function planResultHtml(cfg) {
+    if (!cfg.subjects.length) return '<div class="plan-empty">اختار مادة واحدة على الأقل، وحدد وقتك، والخطة هتظهر هنا.</div>';
+    var p = buildPlan(cfg);
+    var plannedMin = 0;
+    p.days.forEach(function (d) { d.tasks.forEach(function (t) { if (t.type === 'study') plannedMin += t.min; }); });
+    var hoursAvail = Math.round(cfg.days * cfg.hours * 10) / 10;
+    var needH = Math.round(p.totalMin / 6) / 10;
+    var sum = '<div class="plan-sum">'
+      + '<div><b class="en">' + ar(p.total) + '</b>موضوع</div>'
+      + '<div><b class="en">' + ar(p.planned) + '</b>داخل الخطة</div>'
+      + '<div><b class="en">' + ar(hoursAvail) + '</b>ساعة متاحة</div>'
+      + '<div><b class="en">' + ar(needH) + '</b>ساعة مطلوبة</div>'
+      + '</div>';
+    var warn = '';
+    if (p.planned < p.total) {
+      var missing = Math.ceil((p.totalMin - plannedMin) / 60 * 10) / 10;
+      var needDays = Math.ceil(p.totalMin / p.cap);
+      warn = '<div class="plan-warn">الوقت اللي حددته مش كفاية لكل اللي اخترته — فاضل حوالي <b>' + ar(missing) + ' ساعة</b>. '
+        + 'تحتاج ' + ar(needDays) + ' يوم بالمعدل ده، أو زوّد ساعة في اليوم، أو قلل المواد.</div>';
+    }
+    var daysHtml = p.days.map(function (d, i) {
+      if (!d.tasks.length) return '';
+      var dateIso = addDays(cfg.start, i);
+      var tasks = d.tasks.map(function (t) {
+        if (t.type === 'review') {
+          return '<div class="plan-task rev"><span class="pt-kind">↺</span><div><b>مراجعة: ' + esc(t.label) + '</b>'
+            + '<small>' + esc(t.code) + ' · مراجعة سريعة لما خلصته يوم ' + ar(t.fromDay + 1) + '</small></div>'
+            + '<em class="en">' + ar(t.min) + ' د</em></div>';
+        }
+        var u = t.u, it = S.lib.subjects[u.si].groups[u.gi].items[u.ii];
+        return '<div class="plan-task"><a class="pt-kind" href="' + esc(itemHref(it)) + '" target="_blank" rel="noopener">' + esc(u.kind) + '</a>'
+          + '<div><b>' + esc(u.title) + '</b><small>' + esc(u.code) + ' · ' + esc(u.group).slice(0, 44) + '</small></div>'
+          + '<em class="en">' + ar(u.min) + ' د</em></div>';
+      }).join('');
+      return '<div class="plan-day"><div class="plan-day-head"><span class="pd-num en">' + pad(i + 1) + '</span>'
+        + '<div><strong>' + dayLabel(dateIso) + '</strong><small>اليوم ' + ar(i + 1) + ' · ' + ar(d.used) + ' دقيقة</small></div>'
+        + '<em class="en">' + ar(d.used) + ' MIN</em></div><div class="plan-tasks">' + tasks + '</div></div>';
+    }).join('');
+    return sum + warn + '<div class="plan-actions"><button class="outline-btn" id="pcopy">انسخ الخطة</button>'
+      + '<span class="en" style="font-size:10px;color:var(--muted)">' + ar(cfg.days) + ' DAYS · ' + ar(cfg.hours) + ' H/DAY</span></div>' + daysHtml;
+  }
+  function planText(cfg) {
+    var p = buildPlan(cfg);
+    var out = ['خطة مذاكرة — مدى', ''];
+    p.days.forEach(function (d, i) {
+      if (!d.tasks.length) return;
+      out.push('اليوم ' + (i + 1) + ' — ' + dayLabel(addDays(cfg.start, i)));
+      d.tasks.forEach(function (t) {
+        if (t.type === 'review') out.push('  • مراجعة: ' + t.label + ' (8 د)');
+        else out.push('  • ' + t.u.subject + ' — ' + t.u.title + ' (' + t.u.min + ' د)');
+      });
+      out.push('');
+    });
+    return out.join('\n');
+  }
+  function renderPlan() {
+    renderChrome('plan');
+    var cfg = planCfg();
+    if (!cfg.start) cfg.start = todayISO();
+    if (!cfg.days) cfg.days = 7;
+    if (!cfg.hours) cfg.hours = 2;
+    if (!cfg.subjects) cfg.subjects = [];
+
+    var chips = (S.lib.subjects || []).map(function (s, i) {
+      var n = 0; (s.groups || []).forEach(function (g) { n += (g.items || []).length; });
+      var on = cfg.subjects.indexOf(i) >= 0;
+      return '<button class="plan-chip ' + (on ? 'on' : '') + '" data-sub="' + i + '">' + esc(s.name) + '<i class="en">' + n + '</i></button>';
+    }).join('');
+
+    $app.innerHTML = mobNav() + '<section class="screen active"><div class="workspace">'
+      + sideHtml('plan')
+      + '<div class="work-main"><div class="work-top"><div class="crumb">MADA / YOUR SPACE / PLANNER</div>'
+      + '<div class="user-chip"><span>خطة مذاكرة</span><span class="avatar">م</span></div></div>'
+      + '<div class="section-kicker">STUDY PLANNER / 02</div>'
+      + '<h1 class="page-title">خطة مذاكرة.</h1>'
+      + '<p class="page-sub">قول عايز تذاكر إيه ومعاك قد إيه، ومدى يرتب لك يوم بيوم: تخلص إيه امتى، وتراجع إيه بعدها.</p>'
+      + '<div class="plan-grid"><div class="panel plan-setup">'
+      + '<div class="plan-step"><div class="plan-label"><b>1</b> المواد اللي عايز تذاكرها</div>'
+      + '<div class="plan-chips">' + (chips || '<span class="plan-empty">مفيش مواد متاحة.</span>') + '</div></div>'
+      + '<div class="plan-step"><div class="plan-label"><b>2</b> وقتك</div><div class="plan-row">'
+      + '<label class="plan-field"><span>عدد الأيام</span><select id="pdays">' + dayOpts([3, 5, 7, 10, 14, 21, 30], cfg.days) + '</select></label>'
+      + '<label class="plan-field"><span>ساعات في اليوم</span><select id="phours">' + hourOpts(cfg.hours) + '</select></label>'
+      + '</div><div class="plan-row" style="margin-top:10px"><label class="plan-field"><span>تبدأ من</span>'
+      + '<input type="date" id="pstart" value="' + esc(cfg.start) + '"></label></div></div>'
+      + '<button class="solid-btn plan-go" id="pgo">حدّث الخطة ↗</button>'
+      + '</div><div id="planout">' + planResultHtml(cfg) + '</div></div>'
+      + '</div></div></section>';
+    bindSide();
+
+    document.querySelectorAll('.plan-chip').forEach(function (el) {
+      el.onclick = function () {
+        var i = parseInt(el.dataset.sub, 10);
+        var k = cfg.subjects.indexOf(i);
+        if (k >= 0) cfg.subjects.splice(k, 1); else cfg.subjects.push(i);
+        cfg.subjects.sort(function (a, b) { return a - b; });
+        saveCfg(cfg); renderPlan();
+      };
+    });
+    var pd = document.getElementById('pdays'), ph = document.getElementById('phours'), ps = document.getElementById('pstart');
+    if (pd) pd.onchange = function () { cfg.days = parseFloat(pd.value); saveCfg(cfg); renderPlan(); };
+    if (ph) ph.onchange = function () { cfg.hours = parseFloat(ph.value); saveCfg(cfg); renderPlan(); };
+    if (ps) ps.onchange = function () { cfg.start = ps.value || todayISO(); saveCfg(cfg); renderPlan(); };
+    var go = document.getElementById('pgo');
+    if (go) go.onclick = function () { renderPlan(); toast('الخطة اتحدثت'); };
+    var cp = document.getElementById('pcopy');
+    if (cp) cp.onclick = function () {
+      var txt = planText(cfg);
+      try {
+        navigator.clipboard.writeText(txt).then(function () { toast('الخطة اتنسخت'); }, function () { toast('مش قادر أنسخ'); });
+      } catch (e) { toast('مش قادر أنسخ'); }
+    };
+  }
+
   /* ---------- routing ---------- */
   function loadLibrary() {
     var e = entryFor(S.choice.level, S.choice.dept);
@@ -508,6 +696,12 @@
       if (!S.lib) { loadLibrary().then(route).catch(function () { $app.innerHTML = '<p class="empty">تعذر تحميل المحتوى.</p>'; }); return; }
       if (h.indexOf('#/subject/') === 0) { renderSubject(parseInt(h.split('/')[2], 10)); return; }
       renderLibrary();
+      return;
+    }
+    if (h.indexOf('#/plan') === 0) {
+      if (needChoice()) return;
+      if (!S.lib) { loadLibrary().then(route).catch(function () { $app.innerHTML = '<p class="empty">تعذر تحميل المحتوى.</p>'; }); return; }
+      renderPlan();
       return;
     }
     if (h.indexOf('#/space') === 0) {
