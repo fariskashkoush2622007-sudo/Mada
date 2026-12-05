@@ -45,129 +45,185 @@ content:
         type: number
 
   - name: catalog
-    label: المستويات والتخصصات
-    type: file
-    path: catalog.json
-    format: json
+# site.json -> brand holds the brand name. Everything else reads it.
+# 'options' must be an object (options.values for select); a plain list invalidates the whole file.
+media:
+- name: uploads
+  label: ملفات مرفوعة
+  input: uploads
+  output: uploads
+  rename: safe
+  extensions:
+  - pdf
+  - doc
+  - docx
+  - ppt
+  - pptx
+  - xls
+  - xlsx
+  - zip
+  - png
+  - jpg
+  - jpeg
+content:
+- name: site
+  label: إعدادات الموقع
+  type: file
+  path: site.json
+  format: json
+  fields:
+  - name: brand
+    label: اسم المنصة
+    type: string
+    required: true
+  - name: faculty
+    label: الكلية والجامعة
+    type: string
+  - name: tagline
+    label: الوصف المختصر
+    type: string
+  - name: tip
+    label: نصيحة اليوم
+    type: string
+  - name: disclaimer
+    label: إخلاء المسؤولية
+    type: string
+  - name: credit
+    label: سطر الحقوق (إنجليزي)
+    type: string
+  - name: whatsapp
+    label: رابط واتساب
+    type: string
+  - name: email
+    label: البريد الإلكتروني
+    type: string
+  - name: year
+    label: سنة الحقوق
+    type: number
+- name: catalog
+  label: المستويات والتخصصات
+  type: file
+  path: catalog.json
+  format: json
+  fields:
+  - name: levels
+    label: المستويات
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
     fields:
-      - name: levels
-        label: المستويات
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{name}"
-        fields:
-          - name: n
-            label: الرقم
-            type: number
-            required: true
-          - name: name
-            label: الاسم
-            type: string
-            required: true
-      - name: departments
-        label: التخصصات
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{name}"
-        fields:
-          - name: id
-            label: المعرف (إنجليزي قصير)
-            type: string
-            required: true
-          - name: code
-            label: الاختصار
-            type: string
-          - name: name
-            label: الاسم بالعربي
-            type: string
-            required: true
-          - name: en
-            label: الاسم بالإنجليزي
-            type: string
-          - name: color
-            label: اللون (hex)
-            type: string
-      - name: entries
-        label: المحتوى المتاح
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "مستوى {level} · {dept} · {status}"
-        fields:
-          - name: level
-            label: رقم المستوى
-            type: number
-            required: true
-          - name: dept
-            label: معرف التخصص
-            type: string
-            required: true
-          - name: path
-            label: ملف المحتوى
-            type: string
-            required: true
-          - name: status
-            label: الحالة
-            type: string
-            options:
-              - available
-              - soon
-
-  - name: ai-1
-    label: محتوى ذكاء اصطناعي - المستوى الأول
-    type: file
-    path: ai-1.json
-    format: json
+    - name: n
+      label: الرقم
+      type: number
+      required: true
+    - name: name
+      label: الاسم
+      type: string
+      required: true
+  - name: departments
+    label: التخصصات
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
     fields:
-      - name: subjects
-        label: المواد
+    - name: id
+      label: المعرف (إنجليزي قصير)
+      type: string
+      required: true
+    - name: code
+      label: الاختصار
+      type: string
+    - name: name
+      label: الاسم بالعربي
+      type: string
+      required: true
+    - name: en
+      label: الاسم بالإنجليزي
+      type: string
+    - name: color
+      label: اللون (hex)
+      type: string
+  - name: entries
+    label: المحتوى المتاح
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: مستوى {level} · {dept} · {status}
+    fields:
+    - name: level
+      label: رقم المستوى
+      type: number
+      required: true
+    - name: dept
+      label: معرف التخصص
+      type: string
+      required: true
+    - name: path
+      label: ملف المحتوى
+      type: string
+      required: true
+    - name: status
+      label: الحالة
+      type: select
+      options:
+        values:
+        - available
+        - soon
+- name: ai-1
+  label: هندسة عامة — المستوى صفر — الترم الأول
+  type: file
+  path: ai-1.json
+  format: json
+  fields:
+  - name: subjects
+    label: المواد
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: اسم المادة
+      type: string
+      required: true
+    - name: description
+      label: وصف قصير
+      type: string
+    - name: groups
+      label: الأقسام
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: اسم القسم
+        type: string
+        required: true
+      - name: items
+        label: المحتوى
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{name}"
+            summary: '{title}'
         fields:
-          - name: name
-            label: اسم المادة
-            type: string
-            required: true
-          - name: description
-            label: وصف قصير
-            type: string
-          - name: groups
-            label: الأقسام
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{name}"
-            fields:
-              - name: name
-                label: اسم القسم
-                type: string
-                required: true
-              - name: items
-                label: المحتوى
-                type: object
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{title}"
-                fields:
-                  - name: title
-                    label: العنوان
-                    type: string
-                    required: true
-                  - name: url
-                    label: رابط (يوتيوب أو درايف أو أي رابط)
-                    type: string
-                  - name: file
-                    label: أو ارفع ملف
-                    type: file
-                    options:
-                      media: uploads
+        - name: title
+          label: العنوان
+          type: string
+          required: true
+        - name: url
+          label: رابط (يوتيوب أو درايف أو أي رابط)
+          type: string
+        - name: file
+          label: أو ارفع ملف
+          type: file
+          options:
+            media: uploads
