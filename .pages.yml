@@ -6,7 +6,7 @@ media:
   label: ملفات مرفوعة
   input: uploads
   output: uploads
-  rename: safe
+  rename: false
   extensions:
   - pdf
   - doc
