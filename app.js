@@ -6,7 +6,7 @@
   var $top = document.getElementById('topbar');
   var $foot = document.getElementById('foot');
 
-  var S = { site: null, catalog: null, lib: null, landingLib: null, choice: null, progress: {}, counts: {} };
+  var S = { site: null, catalog: null, lib: null, landingLib: null, choice: null, progress: {}, counts: {}, openGroups: {} };
   var PALETTE = ['#b69a68', '#315d83', '#718b78', '#8a7f9c', '#a2765f', '#5c7f8c', '#9c8460'];
   var CODE = { 'Math 1': 'M1', 'Physics 1': 'P1', 'Mechanics': 'ME', 'Computer Systems': 'CS', 'Engineering Chemistry': 'CH', 'English': 'EN', 'Principles of Engineering Manufacturing': 'MF' };
 
@@ -419,6 +419,26 @@
   }
 
   /* ---------- subject ---------- */
+  var ICONS = {
+    video: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.6l6 3.4-6 3.4z"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    drive: '<svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    link: '<svg viewBox="0 0 24 24"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l2-2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-2 2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>'
+  };
+  function seriesKind(g) {
+    var c = { video: 0, pdf: 0, drive: 0, link: 0 };
+    (g.items || []).forEach(function (it) {
+      if (it.file) c.pdf++;
+      else if (/youtube|youtu\.be/.test(it.url || '')) c.video++;
+      else if (/drive\.google/.test(it.url || '')) c.drive++;
+      else c.link++;
+    });
+    var best = 'link', bn = -1;
+    ['video', 'pdf', 'drive', 'link'].forEach(function (k) { if (c[k] > bn) { bn = c[k]; best = k; } });
+    return best;
+  }
+  function seriesIcon(k) { return ICONS[k] || ICONS.link; }
+
   function renderSubject(si) {
     var s = (S.lib.subjects || [])[si];
     if (!s) { location.hash = '#/library'; return; }
@@ -436,7 +456,18 @@
           + '<span class="resource-type">' + kd[0] + '</span>'
           + '<a class="tag" href="' + esc(itemHref(it)) + '" target="_blank" rel="noopener">فتح ↗</a></div>';
       }).join('');
-      return '<div class="panel"><div class="panel-head"><h3>' + esc(g.name) + '</h3><span class="en" style="font-size:10px;color:var(--muted)">' + (g.items || []).length + ' ITEMS</span></div>' + rows + '</div>';
+      var gk = si + '#' + gi;
+      var open = !!S.openGroups[gk];
+      var n = (g.items || []).length;
+      return '<div class="series-card' + (open ? ' open' : '') + '">'
+        + '<button class="series-head" type="button" data-toggle="' + gk + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+        + '<span class="series-ico">' + seriesIcon(seriesKind(g)) + '</span>'
+        + '<span class="series-title">' + esc(g.name) + '</span>'
+        + '<span class="series-count">' + ar(n) + ' عنصر</span>'
+        + '<span class="series-plus" aria-hidden="true"></span>'
+        + '</button>'
+        + '<div class="series-body">' + rows + '</div>'
+        + '</div>';
     }).join('');
 
     $app.innerHTML = mobNav() + '<section class="screen active"><div class="workspace">'
@@ -452,11 +483,20 @@
       + '<div style="flex:1;min-width:200px"><div class="panel-head" style="margin-bottom:10px"><h3 style="font-size:12px">تقدمك في المادة</h3><span class="en" style="font:14px Manrope;color:var(--gold)">' + p.pct + '%</span></div>'
       + '<div class="progress" style="margin:0"><i style="width:' + p.pct + '%"></i></div></div>'
       + '<span style="font-size:10px;color:var(--muted)">' + p.done + ' من ' + p.total + ' مصدر مكتمل</span></div>'
-      + groups
+      + '<div class="series-grid">' + groups + '</div>'
       + '</div></div></section>';
 
     document.querySelectorAll('.chk').forEach(function (el) {
-      el.addEventListener('click', function () { toggle(el.dataset.k); renderSubject(si); });
+      el.addEventListener('click', function (e) { e.stopPropagation(); toggle(el.dataset.k); renderSubject(si); });
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var gk = el.dataset.toggle;
+        var card = el.parentNode;
+        var isOpen = card.classList.toggle('open');
+        el.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) S.openGroups[gk] = true; else delete S.openGroups[gk];
+      });
     });
     bindSide();
   }
