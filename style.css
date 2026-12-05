@@ -372,8 +372,9 @@ footer .credit{font-family:'Manrope';letter-spacing:.06em}
 .series-ico svg{width:14px;height:14px;transform:rotate(-45deg);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .series-card:hover .series-ico,.series-card.open .series-ico{background:var(--gold);color:var(--paper)}
 .series-title{font-size:12px;font-weight:500;line-height:1.75}
-.series-count{margin-top:auto;font:10px Manrope;letter-spacing:.14em;color:var(--muted)}
-.series-card.open .series-count{margin:0;margin-inline-start:auto;white-space:nowrap}
+.series-count{margin-top:auto;width:100%;padding-top:10px;border-top:1px solid var(--line);font:10px Manrope;letter-spacing:.14em;color:var(--muted)}
+.series-card.open .series-count{margin:0;margin-inline-start:auto;width:auto;padding:0;border:0;white-space:nowrap}
+.series-card.open .series-plus{display:none}
 .series-plus{position:absolute;top:12px;left:12px;width:11px;height:11px;opacity:.75}
 .series-plus:before,.series-plus:after{content:"";position:absolute;background:var(--gold)}
 .series-plus:before{top:5px;left:0;width:11px;height:1px}
